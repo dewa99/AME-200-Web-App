@@ -137,9 +137,9 @@ node server.js
 ```mermaid
 flowchart LR
   subgraph Browser["Any Browser (PC, iPad, iPhone, Android)"]
-    UI["3 Selectable UIs + 5 Themes<br/>Modern Studio / Stage Live / Classic"]
-    Tools["Live Performance Suite<br/>Auto-Cue Timeline • Strobe Tuner • Metronome"]
-    Bridge["Dual-Mode Transport Polyfill<br/>(web-bridge.js)"]
+    UI["3 Selectable UIs + 5 Themes (Modern / Stage / Classic)"]
+    Tools["Live Performance Suite (Auto-Cue, Strobe Tuner, Metronome)"]
+    Bridge["Dual-Mode Transport Polyfill (web-bridge.js)"]
     UI --> Bridge
     Tools --> Bridge
   end
@@ -147,9 +147,9 @@ flowchart LR
   subgraph Server["Node.js Wireless Host (server.js)"]
     WS["HTTP + RFC 6455 WebSocket (/ws)"]
     HID["USB HID Controller (node-hid)"]
-    NAM["NAM -> ADT Converter<br/>(nam_to_adt_cli.exe)"]
-    Audio["Windows waveIn Pitch Helper<br/>(host-tuner-capture.ps1)"]
-    Presets["Shared %APPDATA%/local_preset<br/>(.ame200 Files)"]
+    NAM["NAM to ADT Converter (nam_to_adt_cli.exe)"]
+    Audio["Windows waveIn Pitch Helper (host-tuner-capture.ps1)"]
+    Presets["Shared Local Presets (.ame200 Files)"]
     WS --> HID
     WS --> NAM
     WS --> Audio
@@ -157,14 +157,14 @@ flowchart LR
   end
 
   subgraph Hardware["AME-200 Multi-Effects Pedal"]
-    USB_HID["USB HID Control Interface<br/>(VID 0x0483, PID 0x0002, MI_05)"]
-    USB_AUD["Class-Compliant USB Audio<br/>(24-bit Guitar In / Stereo Out)"]
+    USB_HID["USB HID Control Interface (VID 0x0483, PID 0x0002)"]
+    USB_AUD["Class-Compliant USB Audio (24-bit In / Stereo Out)"]
   end
 
   Bridge <-->|"Mode 1: Wi-Fi WebSocket (All Devices)"| WS
   Bridge <-->|"Mode 2: Direct WebHID (Desktop Chrome/Edge)"| USB_HID
   HID <-->|"64-Byte CRC-16 Packets"| USB_HID
-  Audio <--|"44.1 kHz PCM Pitch Stream"| USB_AUD
+  USB_AUD -->|"44.1 kHz PCM Pitch Stream"| Audio
 ```
 
 ### 1. Dual-Mode `ipcRenderer` Polyfill (`public/web-bridge.js`)
