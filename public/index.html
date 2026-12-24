@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta id="ame-viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>AME-200 Studio Web</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f14'/%3E%3Cpath d='M9 22L14.2 9.5h3.6L23 22h-3.1l-1.1-2.8h-5.6L12.1 22H9zm5.3-5.4h3.4L16 12.2l-1.7 4.4z' fill='%2300ffb8'/%3E%3Cpath d='M7 24.5c3-1.8 6-1.8 9 0s6 1.8 9 0' stroke='%2300ffb8' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./web-overrides.css?v=4" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var qUi = params.get("ui");
+        if (qUi === "modern" || qUi === "stage" || qUi === "classic") {
+          localStorage.setItem("ame200_ui_mode", qUi);
+        }
+        var mode = localStorage.getItem("ame200_ui_mode") || "modern";
+        window.__AME200_BOOT_UI__ = mode;
+
+        if (mode === "classic") {
+          document.documentElement.classList.add("ame-classic-mode");
+          document.getElementById("ame-viewport").setAttribute("content", "width=1280, user-scalable=yes");
+          var classicCss = document.createElement("link");
+          classicCss.rel = "stylesheet";
+          classicCss.href = "./assets/index-AftxUMBG.css";
+          document.head.insertBefore(classicCss, document.head.firstChild);
+        } else {
+          document.documentElement.classList.remove("ame-classic-mode");
+          var modernCss = document.createElement("link");
+          modernCss.rel = "stylesheet";
+          modernCss.href = "./modern-ui.css?v=4";
+          document.head.appendChild(modernCss);
+        }
+      })();
+    </script>
+    <script src="./modern-icons.js?v=3"></script>
+    <script src="./web-bridge.js?v=5"></script>
+    <script src="./metronome.js?v=2"></script>
+    <script src="./tuner.js?v=2"></script>
+    <script src="./song-timeline.js?v=1"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (function () {
+        if (window.__AME200_BOOT_UI__ === "classic") {
+          var modScript = document.createElement("script");
+          modScript.type = "module";
+          modScript.src = "./assets/index-BhiMbGQq.js";
+          modScript.onerror = function () {
+            localStorage.setItem("ame200_ui_mode", "modern");
+            location.replace(location.pathname + "?ui=modern");
+          };
+          document.body.appendChild(modScript);
+
+          var upgScript = document.createElement("script");
+          upgScript.src = "./classic-modernizer.js?v=1";
+          document.body.appendChild(upgScript);
+        } else {
+          var catScript = document.createElement("script");
+          catScript.src = "./ame200-catalog.js?v=1";
+          catScript.onload = function () {
+            var uiScript = document.createElement("script");
+            uiScript.src = "./modern-ui.js?v=4";
+            document.body.appendChild(uiScript);
+          };
+          document.body.appendChild(catScript);
+        }
+      })();
+    </script>
+  </body>
+</html>

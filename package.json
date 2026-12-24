@@ -1,0 +1,13 @@
+{
+  "name": "ame-200-studio-webapp",
+  "version": "1.2.6",
+  "description": "AME-200 Studio Web App (Direct WebHID + Wi-Fi Wireless Bridge Server)",
+  "license": "GPL-3.0-or-later",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "optionalDependencies": {
+    "node-hid": "^3.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Exclude manufacturer proprietary assets, firmware binaries, and local unpacked shims
+# (server.js reads these directly from the user's local AME-200 Studio installation when present)
+public/assets/
+public/resources/
+vendor/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
